@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BookStoreApp.Core/BookStoreApp.Core.csproj" />
+  <Project Path="BookStoreApp.Repository/BookStoreApp.Repository.csproj" />
+  <Project Path="BookStoreApp.Service/BookStoreApp.Service.csproj" Id="5cead83f-5c93-4b3f-a360-7d51990e6988" />
+  <Project Path="BookStoreApp.UI/BookStoreApp.UI.csproj" Id="580f4011-833c-4f48-bb05-d06902df0b42" />
+</Solution>
