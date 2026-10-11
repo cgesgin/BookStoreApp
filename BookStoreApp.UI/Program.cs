@@ -1,7 +1,18 @@
+using BookStoreApp.Repository;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Add database connection
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(
+        builder
+            .Configuration
+            .GetConnectionString("SQLConnection")
+        ));
 
 var app = builder.Build();
 
