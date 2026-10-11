@@ -18,10 +18,10 @@ namespace BookStoreApp.Repository
         {
             base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Category>().HasData(
-                new Category { Id = 1, Name = "Fiction" },
-                new Category { Id = 2, Name = "Non-Fiction" },
-                new Category { Id = 3, Name = "Science Fiction" },
-                new Category { Id = 4, Name = "Fantasy" }
+                new Category { Id = 1, Name = "Fiction" , DisplayOrder = 1},
+                new Category { Id = 2, Name = "Non-Fiction" , DisplayOrder = 2},
+                new Category { Id = 3, Name = "Science Fiction" , DisplayOrder = 3},
+                new Category { Id = 4, Name = "Fantasy" , DisplayOrder = 4}
             );
         }
     }
