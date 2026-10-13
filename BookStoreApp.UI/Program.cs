@@ -1,10 +1,18 @@
+using BookStoreApp.Core.Repositories;
+using BookStoreApp.Core.Services;
 using BookStoreApp.Repository;
+using BookStoreApp.Repository.Repositories;
+using BookStoreApp.Service.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Add services and repositories
+builder.Services.AddScoped<ICategoryServices, CategoryService>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
 // Add database connection
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -32,9 +40,14 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    name: "area",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}",
+    defaults: new { area = "Customer" })
+    .WithStaticAssets();
 
 app.Run();

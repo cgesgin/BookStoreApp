@@ -17,4 +17,9 @@
     <ProjectReference Include="..\BookStoreApp.Service\BookStoreApp.Service.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Areas\Admin\Controllers\" />
+    <Folder Include="Controllers\" />
+  </ItemGroup>
+
 </Project>

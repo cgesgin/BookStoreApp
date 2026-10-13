@@ -1,21 +1,23 @@
 ﻿using BookStoreApp.Core.Models;
+using BookStoreApp.Core.Services;
 using BookStoreApp.Repository;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BookStoreApp.UI.Controllers
+namespace BookStoreApp.UI.Areas.Customer.Controllers
 {
+    [Area("Customer")]
     public class CategoryController : Controller
     {
-        private readonly AppDbContext _context;
+        private readonly ICategoryServices _categoryServices;
 
-        public CategoryController(AppDbContext context)
+        public CategoryController(ICategoryServices categoryServices)
         {
-            _context = context;
+            _categoryServices = categoryServices;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var categories = _context.Categories.ToList();
+            var categories = await _categoryServices.GetAllAsync();
             return View(categories);
         }
 
@@ -27,7 +29,7 @@ namespace BookStoreApp.UI.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Category category)
+        public async Task<IActionResult> Create(Category category)
         {
             if (string.IsNullOrEmpty(category.Name))
             {
@@ -42,15 +44,14 @@ namespace BookStoreApp.UI.Controllers
                 );
             }
 
-            if (_context.Categories.Any(c => c.Name.ToLower() == category.Name.ToLower()))
+            if ((await _categoryServices.GetAllAsync()).Any(c => c.Name.ToLower() == category.Name.ToLower()))
             {
                 ModelState.AddModelError("", "Category name already exist.");
             }
 
             if (ModelState.IsValid)
             {
-                _context.Categories.Add(category);
-                _context.SaveChanges();
+                await _categoryServices.AddAsync(category);
                 TempData["success"] = "Category created successfully.";
                 return RedirectToAction("Index");
             }
@@ -58,9 +59,9 @@ namespace BookStoreApp.UI.Controllers
         }
 
         [HttpGet]
-        public IActionResult Edit(int? id)
+        public async Task<IActionResult> Edit(int? id)
         {
-            var category = _context.Categories.Find(id);
+            var category = await _categoryServices.GetByIdAsync((int)id);
             if (category == null)
             {
                 return NotFound();
@@ -70,7 +71,7 @@ namespace BookStoreApp.UI.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, Category category)
+        public async Task<IActionResult> Edit(int id, Category category)
         {
 
                 if (id != category.Id)
@@ -94,7 +95,7 @@ namespace BookStoreApp.UI.Controllers
                     );
                 }
 
-                if (_context.Categories.Any(c =>
+                if (_categoryServices.GetAllAsync().Result.Any(c =>
                     c.Name.ToLower() == category.Name.ToLower() &&
                     c.Id != category.Id))
                 {
@@ -106,43 +107,42 @@ namespace BookStoreApp.UI.Controllers
 
                 if (ModelState.IsValid)
                 {
-                    _context.Categories.Update(category);
-                    _context.SaveChanges();
+                    await _categoryServices.UpdateAsync(category);
                     TempData["success"] = "Category updated successfully.";
-                return RedirectToAction(nameof(Index));
+                    return RedirectToAction(nameof(Index));
                 }
 
                 return View(category);
         }
 
         [HttpGet]
-        public IActionResult Delete(int? id)
+        public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-            var category = _context.Categories.Find(id);
+            var category = await _categoryServices.GetByIdAsync((int)id);
+
             if (category == null)
             {
                 return NotFound();
             }
+
             return View(category);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var category = _context.Categories.Find(id);
+            var category = await _categoryServices.GetByIdAsync(id);
+
             if (category == null)
             {
                 return NotFound();
             }
 
-            _context.Categories.Remove(category);
-            _context.SaveChanges();
+            await _categoryServices.DeleteAsync(category.Id);
+
             TempData["success"] = "Category deleted successfully.";
+
             return RedirectToAction(nameof(Index));
         }
     }

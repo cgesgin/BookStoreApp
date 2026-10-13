@@ -2,8 +2,9 @@ using BookStoreApp.UI.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace BookStoreApp.UI.Controllers
+namespace BookStoreApp.UI.Areas.Customer.Controllers
 {
+    [Area("Customer")]
     public class HomeController : Controller
     {
         public IActionResult Index()
