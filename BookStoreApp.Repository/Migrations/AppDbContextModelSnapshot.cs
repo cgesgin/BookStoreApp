@@ -66,6 +66,92 @@ namespace BookStoreApp.Repository.Migrations
                             Name = "Fantasy"
                         });
                 });
+
+            modelBuilder.Entity("BookStoreApp.Core.Models.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Author")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ISBN")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("ListPrice")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Price100")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Price50")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Author = "Author 1",
+                            CategoryId = 1,
+                            Description = "Description 1",
+                            ISBN = "ISBN1",
+                            ListPrice = 10.99,
+                            Price = 9.9900000000000002,
+                            Price100 = 7.9900000000000002,
+                            Price50 = 8.9900000000000002,
+                            Title = "Book 1"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Author = "Author 2",
+                            CategoryId = 2,
+                            Description = "Description 2",
+                            ISBN = "ISBN2",
+                            ListPrice = 15.99,
+                            Price = 14.99,
+                            Price100 = 12.99,
+                            Price50 = 13.99,
+                            Title = "Book 2"
+                        });
+                });
+
+            modelBuilder.Entity("BookStoreApp.Core.Models.Product", b =>
+                {
+                    b.HasOne("BookStoreApp.Core.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
+                });
 #pragma warning restore 612, 618
         }
     }

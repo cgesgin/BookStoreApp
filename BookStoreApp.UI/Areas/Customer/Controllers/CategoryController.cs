@@ -8,9 +8,9 @@ namespace BookStoreApp.UI.Areas.Customer.Controllers
     [Area("Customer")]
     public class CategoryController : Controller
     {
-        private readonly ICategoryServices _categoryServices;
+        private readonly ICategoryService _categoryServices;
 
-        public CategoryController(ICategoryServices categoryServices)
+        public CategoryController(ICategoryService categoryServices)
         {
             _categoryServices = categoryServices;
         }

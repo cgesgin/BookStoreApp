@@ -7,7 +7,7 @@ using System.Text;
 
 namespace BookStoreApp.Service.Services
 {
-    public class CategoryService : ICategoryServices
+    public class CategoryService : ICategoryService
     {
         private readonly ICategoryRepository _categoryRepository;
 

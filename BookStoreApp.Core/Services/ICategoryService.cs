@@ -5,7 +5,7 @@ using System.Text;
 
 namespace BookStoreApp.Core.Services
 {
-    public interface ICategoryServices
+    public interface ICategoryService
     {
         Task<IEnumerable<Category>> GetAllAsync();
         Task<Category> GetByIdAsync(int id);
